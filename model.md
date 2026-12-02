@@ -1,4 +1,17 @@
-# Token Radar — model radar-2
+# Token Radar — model radar-3
+
+radar-3 changes two things from radar-2, both from the snapshot's own
+figures. The growth cap is +100% instead of +200%: the rankable protocols'
+7-day TVL growth tops out at +163% after a single +4,448% reading (Shift
+DeFi, 45 days old), 27× the runner-up and ~800× the 90th percentile — a data
+artifact, not a week's organic growth. A +100% cap still covers every
+plausible weekly move while stopping that one reading from nearly tripling a
+protocol's implied value. And a protocol whose raw 7-day growth is above the
+cap now carries a risk flag saying so. The top of the board is unchanged by
+the new cap; the largest move is Shift DeFi, from #45 to about #58. The
+3-peer rule for category multiples is unchanged: the thin medians it guards
+against (Privacy at 0.969 on 3 peers) have no board rows, and CDP's 3-peer
+median (0.169) is a genuine category signal, not a wild one.
 
 ## What the board is
 
@@ -39,7 +52,7 @@ implied = TVL x categoryMultiple x sizeTaper x growthMult x maturityMult x chain
 | --- | --- |
 | `categoryMultiple` | Median mcap/TVL of the tokened protocols in the same category, trusted only when at least 3 such peers exist; otherwise the market-wide median (0.2138 on this snapshot). Clamped to [0.05, 0.80]. A protocol whose `mcap_usd` is 0 or negative carries no usable market cap (the snapshot writes −1 for one such record) and is left out of the peer set. |
 | `sizeTaper` | `1 - 0.10 x log10(TVL / $50M)`, floored at 0.65. A giant protocol's token is worth proportionally less of its TVL than a small one's. |
-| `growthMult` | `1 + clamp(change_7d, -80%, +200%) / 100 x 0.8`. |
+| `growthMult` | `1 + clamp(change_7d, -80%, +100%) / 100 x 0.8`. |
 | `maturityMult` | `0.55 + min(age_days, 1460) / 1460 x 0.6`, so 0.55–1.15. A protocol with no `listed_at` is scored at 365 days. |
 | `chainMult` | `1 + 0.02 x min(chains - 1, 5)`, so 1.00–1.10. |
 
@@ -71,9 +84,10 @@ carries its cost and its time.
 
 ## Risk flags
 
-Shown in the detail view, from the protocol's own record: TVL down more than
-20% in 7 days, tracked under 180 days, unknown age, single chain, and
-bridge / staking / leverage exposure by category.
+Shown in the detail view, from the protocol's own record: 7-day TVL growth
+above the model's +100% cap, TVL down more than 20% in 7 days, tracked under
+180 days, unknown age, single chain, and bridge / staking / leverage
+exposure by category.
 
 ## Top of the board (snapshot 2026-11-14)
 

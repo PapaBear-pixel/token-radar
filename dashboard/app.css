@@ -68,20 +68,37 @@ td.rank { color: var(--accent); font-weight: 700; }
   margin-top: 16px; background: var(--panel); border: 1px solid var(--line);
   border-radius: 12px; padding: 18px 20px;
 }
-.detail h2 { margin: 0 0 4px; font-size: 22px; }
+.detail h2 { margin: 0 0 8px; font-size: 22px; }
 .detail h2 span { color: var(--muted); font-size: 15px; font-weight: 400; }
 .detail .meta { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.chip {
+  background: var(--chip); color: var(--muted); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 11px; font-size: 12.5px; white-space: nowrap;
+}
+.chip.up { color: var(--green); } .chip.down { color: var(--red); }
+.context { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+.subnum { color: var(--faint); font-size: 11.5px; }
+.linkbtn {
+  background: none; border: none; color: var(--accent); font-size: 13px;
+  cursor: pointer; padding: 0; text-decoration: underline;
+}
 .detail h3 { margin: 18px 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 .breakdown { width: 100%; border-collapse: collapse; }
-.breakdown td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
-.breakdown td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.breakdown td, .breakdown th { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.breakdown th {
+  text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint);
+}
+.breakdown td:last-child, .breakdown th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.breakdown td.num, .breakdown th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .breakdown tr.total td { font-weight: 700; color: var(--accent); border-bottom: none; }
 .flags { margin: 0 0 4px; padding: 0; list-style: none; }
 .flags li { display: inline-block; background: #3f1d1d; color: #fca5a5; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; margin: 0 6px 6px 0; }
 .flags li.ok { background: #14532d; color: var(--green); }
 ol.farm { margin: 0; padding-left: 20px; }
-ol.farm li { margin: 0 0 8px; }
+ol.farm li { margin: 0 0 10px; }
 ol.farm li b { color: var(--accent); }
+.farmmeta { color: var(--accent); font-size: 12.5px; margin-top: 2px; }
 .sandbox label { display: block; margin: 12px 0 4px; color: var(--muted); font-size: 13px; }
 .sandbox input[type="range"] { width: min(420px, 100%); accent-color: var(--accent); }
 .sandbox output { color: var(--text); font-weight: 600; margin-left: 8px; }

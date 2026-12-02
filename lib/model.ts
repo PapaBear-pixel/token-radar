@@ -1,4 +1,4 @@
-// Token Radar, model "radar-2": one sealed snapshot in, one ranked board out.
+// Token Radar, model "radar-3": one sealed snapshot in, one ranked board out.
 //
 // The board ranks every protocol that records no token and is not a wrapped,
 // staked or bridged product of a token that already trades. The snapshot's
@@ -20,7 +20,10 @@
 //   sizeTaper         1 - 0.10 x log10(tvl / $50M), floored at 0.65: a giant
 //                     protocol's token is worth proportionally less of its
 //                     TVL than a small one's.
-//   growthMult        1 + clamp(change_7d, -80, +200) / 100 x 0.8.
+//   growthMult        1 + clamp(change_7d, -80, +100) / 100 x 0.8. The cap is
+//                     +100% because the snapshot's rankable growth tops out at
+//                     +163% after a single +4,448% reading, 27x the runner-up:
+//                     a data artifact, not a week's organic growth.
 //   maturityMult      0.55 + min(age_days, 1460) / 1460 x 0.6, so 0.55-1.15;
 //                     a protocol with no listed_at is scored at 365 days.
 //   chainMult         1 + 0.02 x min(chains - 1, 5), so 1.00-1.10.
@@ -74,7 +77,7 @@ export interface ModelConstants {
 export const MODEL: ModelConstants = {
   growth_weight: 0.8,
   growth_floor: -80,
-  growth_cap: 200,
+  growth_cap: 100,
   maturity_floor: 0.55,
   maturity_range: 0.6,
   maturity_days: 1460,
@@ -90,7 +93,7 @@ export const MODEL: ModelConstants = {
 };
 
 /** The model's version label: the dashboard names it and the rules quote it. */
-export const MODEL_VERSION = 'radar-2';
+export const MODEL_VERSION = 'radar-3';
 
 /** How many live-token protocols the Live token view carries, by market cap. */
 export const LIVE_ROWS = 24;
@@ -480,6 +483,8 @@ export function farmSteps(p: SnapshotProtocol, age: number | null): FarmStep[] {
 /** Data-driven risk flags for a row, from its own record. */
 export function riskFlags(row: BoardRow): string[] {
   const flags: string[] = [];
+  if (row.change_7d !== null && row.change_7d > 100)
+    flags.push(`Extreme 7-day growth: TVL up ${Math.round(row.change_7d)}% in a week, capped at +100% by the model`);
   if (row.change_7d !== null && row.change_7d < -20) flags.push('TVL down more than 20% in 7 days');
   if (row.age_days !== null && row.age_days < 180) flags.push('Young record: tracked under 180 days');
   if (row.age_days === null) flags.push('Age unknown: no listed date in the snapshot');
